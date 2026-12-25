@@ -1,58 +1,79 @@
 # ДЗ №8. Автоматизация тестирования мобильных приложений
 
-Артемьев Андрей, Нетология.
+**Студент:** Артемьев Андрей
 
-Исходный проект: [hw_app, ветка mqa-video](https://gitverse.ru/netology/mqa-homeworks/content/mqa-video/2.1%20auto/hw_app).
+**Курс:** Ручное тестирование мобильных приложений
 
-## Тестируемая функциональность
+**Образовательная платформа:** Нетология
 
-Переключение между вкладками приложения TabbedApplication.
+## Задача 2. Экран с вкладками
 
-| Шаг | Действие | Ожидаемый результат |
-| :-- | :-- | :-- |
-| 1 | Запустить приложение | Обе вкладки отображаются; TAB 1 активна; видно Page: 1 |
-| 2 | Нажать TAB 2 | TAB 2 активна; видно Page: 2 |
-| 3 | Нажать TAB 1 | TAB 1 активна; снова видно Page: 1 |
+Проведено тестирование приложения TabbedApplication.
+С помощью Espresso Test Recorder записан автоматизированный сценарий переключения вкладок.
 
-## Автотест Espresso
+## Тестовое окружение
 
-Класс: `app/src/androidTest/java/com/netology/tabbedapplication/TabSwitchingTest.java`.
+| Параметр | Значение |
+|---|---|
+| Компьютер | Mac mini M4 |
+| ОС | macOS 27.0 |
+| IDE | Android Studio Koala |
+| Эмулятор | QA_Pixel |
+| Android | 14 (API 34) |
+| Java | 11 |
+| Gradle | 7.0.2 |
+| Язык | Java |
+| Фреймворк | Espresso |
 
-Метод: `switchesBetweenTabsAndShowsCorrectPage`.
+## Сценарий тестирования
 
-Тест использует ActivityScenarioRule, Espresso, проверки видимости текста и выбранной вкладки. Элементы ищутся по ресурсам оригинального приложения: tabs, section_label, tab_text_1 и tab_text_2. Код приложения не изменён.
+| № | Действие | Ожидаемый результат |
+|---|---|---|
+| 1 | Запустить приложение | Отображаются TAB 1 и TAB 2 |
+| 2 | Проверить начальный экран | Активна TAB 1, отображается Page: 1 |
+| 3 | Нажать TAB 2 | Отображается Page: 2 |
+| 4 | Вернуться на TAB 1 | Отображается Page: 1 |
 
-Этот тест написан вручную по изученным исходникам как готовый дополнительный тест и образец для сверки с Espresso Test Recorder. Он не является записью Test Recorder; для выполнения требования задания нужно сохранить отдельно тест, записанный через Android Studio.
+## Реализованные автотесты
 
-## Среда и запуск
+### MainActivityTest
 
-* JDK 11, Gradle Wrapper 7.0.2, Android Gradle Plugin 7.0.3.
-* Android SDK Platform 31, Build Tools 30.0.2.
-* Эмулятор QA_Pixel (Android 14 / API 34, ARM64) или физическое Android-устройство.
-* Android Studio: открыть корень проекта, выбрать JDK 11 для Gradle и указать расположение Android SDK.
-* Файл local.properties является локальным и не публикуется.
+Основной автотест, созданный с помощью Espresso Test Recorder.
 
-Команды из корня проекта на macOS:
+- Проверка текста Page: 1.
+- Нажатие на TAB 2.
+- Проверка текста Page: 2.
 
-```bash
-export JAVA_HOME=$(/usr/libexec/java_home -v 11)
-chmod +x gradlew
-./gradlew :app:assembleDebug
-adb devices -l
-./gradlew :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.netology.tabbedapplication.TabSwitchingTest
-```
+[Исходный код](app/src/androidTest/java/com/netology/tabbedapplication/MainActivityTest.java)
 
-Если подключено больше одного устройства, оставить только целевой эмулятор перед запуском. HTML-отчёт после прогона обычно расположен в `app/build/reports/androidTests/connected/`.
+### TabSwitchingTest
 
-## Запись через Espresso Test Recorder
+Дополнительный автотест с проверкой видимости элементов, активного состояния вкладок и обратного переключения.
 
-1. Открыть проект в Android Studio и дождаться успешной синхронизации Gradle.
-2. Запустить эмулятор; отключить анимации устройства.
-3. Открыть Run → Record Espresso Test, выбрать приложение и эмулятор.
-4. На начальном экране добавить assertion для Page: 1 (точное соответствие текста). Проверить видимость обеих вкладок.
-5. Нажать TAB 2 и добавить assertion для Page: 2.
-6. Дополнительно нажать TAB 1 и добавить assertion для Page: 1.
-7. Нажать Complete Recording, сохранить класс как TabSwitchingRecordedTest.
-8. Запустить сгенерированный класс и проверить результат. Включить его в Git-репозиторий.
+[Исходный код](app/src/androidTest/java/com/netology/tabbedapplication/TabSwitchingTest.java)
 
-Фактические результаты ручной проверки, записи и запуска теста нужно подтвердить на эмуляторе. Успешный прогон заранее не заявляется.
+### ExampleInstrumentedTest
+
+Стандартный инструментальный тест исходного проекта.
+
+## Результаты тестирования
+
+Дата проведения: 25.12.2026.
+
+| Показатель | Результат |
+|---|---|
+| Запущено тестов | 3 |
+| Ошибок | 0 |
+| Результат | BUILD SUCCESSFUL |
+
+## Запуск тестов
+
+    ./gradlew clean :app:connectedDebugAndroidTest
+
+## Вывод
+
+Переключение между вкладками работает корректно.
+При запуске приложения отображается первая страница.
+После нажатия на вторую вкладку отображается соответствующая страница.
+Дополнительно проверено обратное переключение.
+В рамках выполненных проверок дефектов не обнаружено.
